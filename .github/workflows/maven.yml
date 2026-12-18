@@ -59,9 +59,9 @@ jobs:
           GH_PACKAGES_PAT: ${{ secrets.GH_PACKAGES_PAT }}
         run: ./mvnw $MAVEN_CLI_OPTS verify
       - name: Verify JaCoCo XML exists
-        run: ls -l target/site/jacoco/jacoco.xml
+        run: test -s target/site/jacoco/jacoco.xml
       - name: SonarQube Scan
-        if: github.actor != 'dependabot[bot]'
+        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         env:
           GH_PACKAGES_PAT: ${{ secrets.GH_PACKAGES_PAT }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_N3 }}
